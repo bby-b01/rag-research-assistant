@@ -1,0 +1,1 @@
+PWM duty cycle controls average output voltage.

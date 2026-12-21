@@ -1,0 +1,1 @@
+FPGA logic elements implement configurable digital circuits.

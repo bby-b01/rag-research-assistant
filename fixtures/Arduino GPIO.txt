@@ -1,0 +1,1 @@
+Arduino GPIO pins can be configured as digital inputs or outputs.
