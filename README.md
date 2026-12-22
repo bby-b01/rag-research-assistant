@@ -5,18 +5,21 @@ questions using retrieved document evidence and traceable source references.
 
 ## Current Status
 
-Session 02: Document ingestion and lexical retrieval.
+Session 03: Document ingestion, chunking and lexical retrieval.
 
 Implemented features:
 
 - UTF-8 text document ingestion
 - PDF text extraction
+- File validation and error handling
 - Document IDs and source metadata
 - PDF page-level provenance
+- Fixed-size word-based chunking
+- Configurable chunk size and overlap
+- Deterministic chunk IDs
 - Keyword-overlap relevance scoring
-- Document filtering and Top-K ranking
-- File validation and exception handling
-- Integrated document ingestion and retrieval
+- Top-K retrieval and ranking
+- Document-level and chunk-level retrieval comparison
 - Automated unit and integration testing
 
 ## Technology Stack
@@ -37,8 +40,11 @@ rag-research-assistant/
 ├── requirements.txt
 ├── ingestion.py
 ├── ingestion_demo.py
+├── chunking.py
+├── chunking_demo.py
 ├── retrieval_demo.py
 ├── test_ingestion.py
+├── test_chunking.py
 ├── test_retrieval_demo.py
 └── fixtures/
     ├── Arduino GPIO.txt
@@ -49,49 +55,75 @@ rag-research-assistant/
 
 ## Setup
 
-Create and activate a virtual environment:
-
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-Install the project dependencies:
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
 ## Usage
 
-Run the original retrieval demonstration:
+Original keyword retrieval demonstration:
 
 ```bash
 python retrieval_demo.py
 ```
 
-Run the integrated document ingestion and retrieval demonstration:
+File ingestion and retrieval demonstration:
 
 ```bash
 python ingestion_demo.py
 ```
 
-The application loads four synthetic engineering documents into five
-searchable records and accepts a search query.
+Document-level and chunk-level retrieval comparison:
+
+```bash
+python chunking_demo.py
+```
 
 ## Architecture
 
-Documents are extracted through ingestion.py and converted into
-structured records containing:
+```text
+Text and PDF documents
+          |
+          v
+Document ingestion
+          |
+          v
+Document records and source metadata
+          |
+          v
+Document chunking
+          |
+          v
+Chunk records and unique chunk IDs
+          |
+          v
+Keyword retrieval and ranking
+```
 
-- Document ID
-- Title
-- Source
-- Page number, where applicable
-- Extracted text
+Each chunk preserves its original document ID, title, source path
+and page number.
 
-Records are passed to the retrieval module for keyword-overlap
-scoring, filtering and ranking.
+Example chunk IDs:
+
+- DOC-001-TEXT-C001
+- DOC-004-P002-C003
+
+Chunk IDs are deterministic for the same inputs and chunking
+configuration.
+
+## Chunking Configuration
+
+The implementation supports configurable chunk size and overlap,
+measured in words.
+
+The step size is calculated as:
+
+step_size = chunk_size - overlap
+
+Chunk size must be positive. Overlap must be nonnegative and
+strictly less than chunk size.
 
 ## Testing
 
@@ -99,23 +131,25 @@ scoring, filtering and ranking.
 python -m unittest -v
 ```
 
-Session 02 verification:
+Session 03 verification:
 
 - 8 retrieval tests passed
-- 14 ingestion and integration tests passed
-- 22 total automated tests passed
+- 14 ingestion tests passed
+- 15 chunking tests passed
+- 37 total automated tests passed
 
 ## Limitations
 
 - Retrieval relies on exact keyword matches.
+- Word-based chunking may split sentences.
+- Overlapping chunks may produce redundant retrieval results.
 - Document IDs are assigned manually.
 - Image-only scanned PDF extraction is not supported.
-- Empty PDF pages are skipped.
-- Document chunking and semantic embeddings are not implemented.
+- Embeddings and vector indexing are not implemented.
 - No generation model or external database is connected.
-- The application is a local learning prototype, not a production service.
+- The application is a local learning prototype.
 
 ## Next Milestone
 
-Implement document chunking, configurable chunk size and overlap,
-stable chunk IDs and source provenance.
+Introduce embeddings, vector mathematics, normalization and cosine
+similarity to support semantic retrieval.
