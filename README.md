@@ -5,22 +5,23 @@ questions using retrieved document evidence and traceable source references.
 
 ## Current Status
 
-Session 04: Document ingestion, chunking, embeddings and semantic retrieval.
+Session 05: Persistent vector indexing and semantic retrieval.
 
 Implemented features:
 
-- UTF-8 text document ingestion
-- PDF text extraction and file validation
-- Document IDs and source metadata
-- PDF page-level provenance
+- UTF-8 text and PDF document ingestion
+- File validation and error handling
+- Document IDs and page-level provenance
 - Configurable word-based chunking and overlap
 - Deterministic chunk IDs
-- Keyword-overlap relevance scoring
-- Dot product, magnitude and vector normalization
-- Cosine similarity
-- Local document and query embedding generation
-- Semantic retrieval and top-k ranking
-- Lexical and semantic retrieval comparison
+- Keyword-based and semantic retrieval
+- Vector mathematics and cosine similarity
+- Local document and query embeddings
+- In-memory flat vector index
+- Duplicate chunk ID detection
+- Metadata filtering
+- Persistent JSON index storage
+- Embedding model compatibility validation
 - Automated unit and integration testing
 
 ## Technology Stack
@@ -30,8 +31,8 @@ Implemented features:
 - FastEmbed
 - ONNX Runtime
 - BAAI/bge-small-en-v1.5
+- JSON
 - pathlib
-- venv
 - unittest
 - Git
 
@@ -52,12 +53,18 @@ rag-research-assistant/
 ├── embedding_demo.py
 ├── semantic_retrieval.py
 ├── semantic_retrieval_demo.py
+├── vector_index.py
+├── build_index.py
+├── search_index.py
 ├── test_ingestion.py
 ├── test_chunking.py
 ├── test_retrieval_demo.py
 ├── test_vector_math.py
 ├── test_embedding.py
 ├── test_semantic_retrieval.py
+├── test_vector_index.py
+├── indexes/
+│   └── engineering.json (generated, ignored by Git)
 └── fixtures/
     ├── Arduino GPIO.txt
     ├── Embedded Systems.pdf
@@ -74,46 +81,43 @@ python -m pip install -r requirements.txt
 ```
 
 The embedding model is downloaded on first initialization and
-cached in `~/.cache/fastembed`, outside the Git repository.
+cached in `~/.cache/fastembed`.
 
-Embedding inference runs locally using the CPU. No API key or
-paid embedding service is required.
+Embedding generation runs locally using the CPU.
+No API key or paid embedding service is required.
 
 ## Usage
 
-Original keyword retrieval:
+Build the persistent document index:
+
+```bash
+python build_index.py
+```
+
+Search the existing index:
+
+```bash
+python search_index.py
+```
+
+Enter a question and optionally a document ID to restrict retrieval.
+
+The index must be rebuilt when the source documents, chunking
+configuration or embedding model change.
+
+## Additional Demonstrations
 
 ```bash
 python retrieval_demo.py
-```
-
-File ingestion and retrieval:
-
-```bash
 python ingestion_demo.py
-```
-
-Document-level and chunk-level retrieval comparison:
-
-```bash
 python chunking_demo.py
-```
-
-Text embedding and cosine similarity:
-
-```bash
 python embedding_demo.py
-```
-
-Lexical and semantic retrieval comparison:
-
-```bash
 python semantic_retrieval_demo.py
 ```
 
 ## Architecture
 
-### Ingestion Pipeline
+### Index Construction
 
 ```text
 Text and PDF documents
@@ -122,75 +126,77 @@ Text and PDF documents
 Document ingestion
           |
           v
-Document records and source metadata
+Document chunking and source metadata
           |
           v
-Document chunking
+Local passage embedding model
           |
           v
-Chunk records and deterministic IDs
+VectorIndex
           |
           v
-Local embedding model
-          |
-          v
-Embedded chunk records
+Persistent JSON index
 ```
 
 ### Query Pipeline
 
 ```text
-User query
-    |
-    v
-Query embedding
-    |
-    v
-Cosine similarity against chunk vectors
-    |
-    v
-Top-k semantic retrieval results
+Load persistent JSON index
+          |
+          v
+Validate model compatibility
+          |
+          v
+Generate query embedding
+          |
+          v
+Optional metadata filtering
+          |
+          v
+Exact cosine similarity search
+          |
+          v
+Top-k ranked chunks and source references
 ```
 
-The lexical retrieval implementation remains available
-for comparison and future hybrid retrieval experiments.
+Document embeddings are generated during index construction rather
+than every time a user asks a question.
 
 ## Source Provenance
 
-Each embedded chunk preserves its document ID, title,
-source path, page number, chunk ID and original chunk text.
+Every indexed chunk preserves its document ID, title,
+source path, page number, chunk ID and text.
 
 Example chunk IDs:
 
 - DOC-001-TEXT-C001
 - DOC-004-P002-C003
 
-Chunk IDs are deterministic for identical inputs and
-chunking configurations.
+Chunk IDs are deterministic for identical inputs and chunking configurations.
 
 ## Chunking Configuration
 
-Chunk size and overlap are configurable and measured in words.
+The implementation uses configurable word-based chunking.
 
-The step size is calculated as:
+Step size = chunk size - overlap
 
-step_size = chunk_size - overlap
+The current index demonstration uses a chunk size of 8 words
+and an overlap of 2 words.
 
-Chunk size must be positive. Overlap must be nonnegative
-and strictly less than chunk size.
-
-## Embedding Configuration
+## Embedding and Index Configuration
 
 - Model: BAAI/bge-small-en-v1.5
-- Embedding dimensions: 384
+- Dimensions: 384
 - Execution provider: CPUExecutionProvider
 - Similarity metric: cosine similarity
-- Storage: in-memory Python records
+- Index type: flat, exhaustive search
+- Persistence format: JSON
+- Schema version: 1
 
-Document passages and queries use the same embedding model.
+The saved index includes the embedding model name, dimensions,
+schema version and embedded chunk records.
 
-Vector mathematical operations are implemented manually
-in Python for educational purposes.
+Generated indexes are excluded from Git.
 
 ## Retrieval Comparison
 
@@ -198,7 +204,7 @@ Example query: simultaneous computation
 
 Lexical retrieval returned no matching chunks.
 
-Semantic retrieval returned the following results:
+Semantic retrieval returned:
 
 | Chunk ID | Similarity | Extract |
 |---|---:|---|
@@ -206,11 +212,28 @@ Semantic retrieval returned the following results:
 | DOC-004-P002-C002 | 0.7002 | configurable logic elements that can execute hardware operations |
 | DOC-004-P001-C001 | 0.6609 | Microcontrollers execute instructions sequentially and can interact |
 
-This demonstrates semantic retrieval of related concepts
-without exact keyword overlap.
+Filtered and unfiltered searches reproduced these results
+after loading persisted embeddings.
 
-Similarity scores are not probabilities or guarantees
-of relevance.
+Similarity scores are not probabilities or guarantees of relevance.
+
+## Performance Benchmark
+
+The original brute-force retrieval implementation was
+benchmarked locally using synthetic 384-dimensional vectors.
+Measurements represent the median of three search runs.
+
+| Number of vectors | Search time |
+|---:|---:|
+| 100 | 4.02 ms |
+| 1,000 | 37.46 ms |
+| 5,000 | 188.17 ms |
+| 10,000 | 375.38 ms |
+
+The benchmark excludes embedding generation and demonstrates
+approximately linear scoring growth as the collection increases.
+
+These are local measurements, not production performance guarantees.
 
 ## Testing
 
@@ -218,7 +241,7 @@ of relevance.
 python -m unittest -v
 ```
 
-Session 04 verification:
+Session 05 verification:
 
 - 8 keyword retrieval tests passed
 - 14 ingestion tests passed
@@ -226,22 +249,26 @@ Session 04 verification:
 - 13 vector mathematics tests passed
 - 6 embedding tests passed
 - 8 semantic retrieval tests passed
-- 64 total automated tests passed
+- 20 vector index tests passed
+- 84 total automated tests passed
 
-Mock objects are used to test embedding-related application
-logic without repeatedly loading the real model.
+Testing covers input validation, metadata preservation,
+ranking, filtering, duplicate records, model compatibility,
+serialization and deserialization.
 
-Manual integration tests also verified real embedding
-generation and semantic retrieval.
+Manual integration testing also verified real embedding
+generation, persistent storage and retrieval.
 
 ## Limitations
 
 - Word-based chunking may split sentences.
 - Overlapping chunks may produce redundant results.
 - Document IDs are assigned manually.
-- Image-only scanned PDF extraction is not supported.
-- Embeddings are stored in memory and are not persisted.
-- Retrieval uses a linear scan rather than a vector index.
+- Image-only scanned PDF extraction is unsupported.
+- The flat index still uses exhaustive similarity comparisons.
+- JSON storage is intended for small local collections.
+- Index writes are not transactional.
+- Source changes do not automatically trigger reindexing.
 - No calibrated relevance threshold is implemented.
 - Semantic similarity does not guarantee factual relevance.
 - No generation model or external database is connected.
@@ -249,5 +276,6 @@ generation and semantic retrieval.
 
 ## Next Milestone
 
-Introduce vector indexing, metadata filtering, persistent
-embedding storage and retrieval performance considerations.
+Integrate a generation model, construct prompts using retrieved
+document context, preserve citations and implement
+insufficient-evidence responses.

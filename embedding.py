@@ -1,10 +1,12 @@
 from pathlib import Path
 from fastembed import TextEmbedding
 
+EMBEDDING_MODEL_NAME = "BAAI/bge-small-en-v1.5"
+EMBEDDING_DIMENSIONS = 384
 
 def create_embedding_model() -> TextEmbedding:
     return TextEmbedding(
-        model_name="BAAI/bge-small-en-v1.5",
+        model_name=EMBEDDING_MODEL_NAME,
         cache_dir=str(Path.home() / ".cache" / "fastembed"),
         providers=["CPUExecutionProvider"]
     )
