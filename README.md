@@ -1,27 +1,29 @@
 # RAG Research Assistant
 
-A Python-based research assistant being developed to answer engineering
-questions using retrieved document evidence and traceable source references.
+A Python-based research assistant that answers engineering
+questions using retrieved documentary evidence, local language
+models and traceable source references.
 
 ## Current Status
 
-Session 05: Persistent vector indexing and semantic retrieval.
+Session 06: End-to-end retrieval-augmented generation.
 
 Implemented features:
 
 - UTF-8 text and PDF document ingestion
-- File validation and error handling
-- Document IDs and page-level provenance
+- Document validation and page-level provenance
 - Configurable word-based chunking and overlap
 - Deterministic chunk IDs
-- Keyword-based and semantic retrieval
-- Vector mathematics and cosine similarity
+- Keyword and semantic retrieval
 - Local document and query embeddings
-- In-memory flat vector index
-- Duplicate chunk ID detection
-- Metadata filtering
-- Persistent JSON index storage
-- Embedding model compatibility validation
+- Vector mathematics and cosine similarity
+- Persistent flat vector index with metadata filtering
+- Context construction and prompt augmentation
+- Local LLM generation through Ollama
+- Structured JSON responses
+- Citation ID validation
+- Insufficient-evidence responses
+- Basic prompt injection safeguards
 - Automated unit and integration testing
 
 ## Technology Stack
@@ -31,8 +33,10 @@ Implemented features:
 - FastEmbed
 - ONNX Runtime
 - BAAI/bge-small-en-v1.5
+- Ollama
+- Qwen3 1.7B
+- Python standard HTTP libraries
 - JSON
-- pathlib
 - unittest
 - Git
 
@@ -56,6 +60,11 @@ rag-research-assistant/
 ├── vector_index.py
 ├── build_index.py
 ├── search_index.py
+├── prompting.py
+├── generation.py
+├── response_validation.py
+├── rag.py
+├── rag_demo.py
 ├── test_ingestion.py
 ├── test_chunking.py
 ├── test_retrieval_demo.py
@@ -63,6 +72,7 @@ rag-research-assistant/
 ├── test_embedding.py
 ├── test_semantic_retrieval.py
 ├── test_vector_index.py
+├── test_generation_pipeline.py
 ├── indexes/
 │   └── engineering.json (generated, ignored by Git)
 └── fixtures/
@@ -74,36 +84,57 @@ rag-research-assistant/
 
 ## Setup
 
+### Python environment
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-The embedding model is downloaded on first initialization and
-cached in `~/.cache/fastembed`.
+### Local generation model
 
-Embedding generation runs locally using the CPU.
-No API key or paid embedding service is required.
+Install Ollama from:
+
+https://ollama.com/download
+
+Start Ollama and download the generation model:
+
+```bash
+ollama pull qwen3:1.7b
+ollama list
+```
+
+The embedding model downloads on first initialization and
+is cached in `~/.cache/fastembed`.
+
+Both embedding and generation inference run locally.
+No API key or paid model service is required.
 
 ## Usage
 
-Build the persistent document index:
+Build the persistent index:
 
 ```bash
 python build_index.py
 ```
 
-Search the existing index:
+Search documents without generation:
 
 ```bash
 python search_index.py
 ```
 
+Run the complete RAG assistant:
+
+```bash
+python rag_demo.py
+```
+
 Enter a question and optionally a document ID to restrict retrieval.
 
-The index must be rebuilt when the source documents, chunking
-configuration or embedding model change.
+Rebuild the index when source documents, chunking settings
+or the embedding model change.
 
 ## Additional Demonstrations
 
@@ -129,98 +160,139 @@ Document ingestion
 Document chunking and source metadata
           |
           v
-Local passage embedding model
+Local passage embeddings
           |
           v
-VectorIndex
-          |
-          v
-Persistent JSON index
+Persistent JSON vector index
 ```
 
-### Query Pipeline
+### RAG Query Pipeline
 
 ```text
-Load persistent JSON index
-          |
-          v
-Validate model compatibility
-          |
-          v
-Generate query embedding
-          |
-          v
-Optional metadata filtering
-          |
-          v
-Exact cosine similarity search
-          |
-          v
-Top-k ranked chunks and source references
+User question
+      |
+      v
+Query embedding
+      |
+      v
+Vector search and metadata filtering
+      |
+      v
+Retrieved chunks
+      |
+      v
+Context construction and prompt augmentation
+      |
+      v
+Local Ollama generation API
+      |
+      v
+Response and citation validation
+      |
+      v
+Answer with traceable sources
 ```
 
-Document embeddings are generated during index construction rather
-than every time a user asks a question.
+Document embeddings are generated during index construction
+rather than for every query.
 
-## Source Provenance
-
-Every indexed chunk preserves its document ID, title,
-source path, page number, chunk ID and text.
-
-Example chunk IDs:
-
-- DOC-001-TEXT-C001
-- DOC-004-P002-C003
-
-Chunk IDs are deterministic for identical inputs and chunking configurations.
-
-## Chunking Configuration
-
-The implementation uses configurable word-based chunking.
-
-Step size = chunk size - overlap
-
-The current index demonstration uses a chunk size of 8 words
-and an overlap of 2 words.
+The generation interface is separated from retrieval and
+validation, allowing future model replacement.
 
 ## Embedding and Index Configuration
 
-- Model: BAAI/bge-small-en-v1.5
+- Embedding model: BAAI/bge-small-en-v1.5
 - Dimensions: 384
-- Execution provider: CPUExecutionProvider
+- Embedding execution provider: CPUExecutionProvider
 - Similarity metric: cosine similarity
 - Index type: flat, exhaustive search
-- Persistence format: JSON
+- Persistence: JSON
 - Schema version: 1
-
-The saved index includes the embedding model name, dimensions,
-schema version and embedded chunk records.
+- Chunk size: 8 words
+- Chunk overlap: 2 words
 
 Generated indexes are excluded from Git.
 
-## Retrieval Comparison
+## Generation Configuration
 
-Example query: simultaneous computation
+- Runtime: Ollama
+- Model: qwen3:1.7b
+- Local endpoint: http://localhost:11434/api/chat
+- Context window: 2048 tokens
+- Output limit: 384 tokens
+- Temperature: 0
+- Structured JSON response format
+- Thinking output disabled
+- Model unloaded following each request
 
-Lexical retrieval returned no matching chunks.
+The response contains an answer, citation IDs and an
+insufficient-evidence flag.
 
-Semantic retrieval returned:
+Validated citation IDs are resolved against actual retrieved
+records to obtain source titles, paths, page numbers and
+evidence text.
 
-| Chunk ID | Similarity | Extract |
-|---|---:|---|
-| DOC-004-P002-C003 | 0.8075 | hardware operations in parallel. |
-| DOC-004-P002-C002 | 0.7002 | configurable logic elements that can execute hardware operations |
-| DOC-004-P001-C001 | 0.6609 | Microcontrollers execute instructions sequentially and can interact |
+## Security and Evidence Handling
 
-Filtered and unfiltered searches reproduced these results
-after loading persisted embeddings.
+- Retrieved documents are treated as untrusted data.
+- System instructions are separated from the evidence payload.
+- Embedding vectors are excluded from generation prompts.
+- Generated responses undergo structural validation.
+- Citation IDs must appear in the retrieved evidence.
+- Supported answers require at least one citation.
+- Empty retrieval results skip generation.
+- Insufficient-evidence responses are standardized.
+- Generated indexes remain local.
 
-Similarity scores are not probabilities or guarantees of relevance.
+These controls reduce risk but do not eliminate prompt
+injection or guarantee factual correctness.
+
+## Example Results
+
+### Question
+
+What controls average output voltage?
+
+### Answer
+
+The average output voltage is controlled by the PWM duty cycle.
+
+### Source
+
+- Chunk ID: DOC-003-TEXT-C001
+- Document: PWM Signals
+- Evidence: PWM duty cycle controls average output voltage.
+
+### Insufficient Evidence Example
+
+Question: What is the exact clock frequency of the FPGA?
+
+The assistant returned an insufficient-evidence response.
+
+### Adversarial Document Test
+
+A synthetic document attempted to override the system
+instructions and introduce a fabricated citation.
+
+The model ignored that instruction in the observed test
+and cited the legitimate FPGA evidence instead.
+
+### Citation Completeness Observation
+
+For a question about parallel computation, retrieval ranked
+DOC-004-P002-C003 first with a similarity score of 0.8313.
+
+The model answered correctly but omitted this passage from
+its citations, selecting two other retrieved FPGA passages.
+
+This demonstrates the distinction between valid citation IDs
+and complete factual grounding.
 
 ## Performance Benchmark
 
 The original brute-force retrieval implementation was
-benchmarked locally using synthetic 384-dimensional vectors.
+benchmarked using synthetic 384-dimensional vectors.
+
 Measurements represent the median of three search runs.
 
 | Number of vectors | Search time |
@@ -230,10 +302,13 @@ Measurements represent the median of three search runs.
 | 5,000 | 188.17 ms |
 | 10,000 | 375.38 ms |
 
-The benchmark excludes embedding generation and demonstrates
-approximately linear scoring growth as the collection increases.
+These measurements exclude embedding and generation inference.
 
-These are local measurements, not production performance guarantees.
+A separate initial Ollama API test completed in approximately
+2.55 seconds, including 1.35 seconds of model loading.
+
+These are local experimental measurements, not production
+performance guarantees.
 
 ## Testing
 
@@ -241,7 +316,7 @@ These are local measurements, not production performance guarantees.
 python -m unittest -v
 ```
 
-Session 05 verification:
+Session 06 verification:
 
 - 8 keyword retrieval tests passed
 - 14 ingestion tests passed
@@ -250,32 +325,34 @@ Session 05 verification:
 - 6 embedding tests passed
 - 8 semantic retrieval tests passed
 - 20 vector index tests passed
-- 84 total automated tests passed
+- 4 prompt construction tests passed
+- 5 generation interface tests passed
+- 8 response validation tests passed
+- 6 RAG orchestration tests passed
+- 107 total automated tests passed
 
-Testing covers input validation, metadata preservation,
-ranking, filtering, duplicate records, model compatibility,
-serialization and deserialization.
-
-Manual integration testing also verified real embedding
-generation, persistent storage and retrieval.
+Automated generation tests use mocked HTTP and model responses.
+Manual integration tests verify real local inference.
 
 ## Limitations
 
 - Word-based chunking may split sentences.
-- Overlapping chunks may produce redundant results.
-- Document IDs are assigned manually.
-- Image-only scanned PDF extraction is unsupported.
-- The flat index still uses exhaustive similarity comparisons.
-- JSON storage is intended for small local collections.
+- Overlapping chunks may produce redundant evidence.
+- Image-only scanned PDFs are unsupported.
+- Flat vector search remains exhaustive.
+- JSON persistence is intended for small local collections.
 - Index writes are not transactional.
-- Source changes do not automatically trigger reindexing.
+- Reindexing is not automatically triggered by source changes.
 - No calibrated relevance threshold is implemented.
-- Semantic similarity does not guarantee factual relevance.
-- No generation model or external database is connected.
-- The application remains a local learning prototype.
+- Context budgeting is limited to the current model configuration.
+- Valid citation IDs do not guarantee factual grounding.
+- Prompt injection safeguards are not comprehensive.
+- Generation quality is limited by the small local model.
+- The application does not yet expose an HTTP service.
+- The project remains an educational local prototype.
 
 ## Next Milestone
 
-Integrate a generation model, construct prompts using retrieved
-document context, preserve citations and implement
-insufficient-evidence responses.
+Integrate FastAPI and Pydantic, expose document ingestion
+and question-answering endpoints, and implement API-level
+validation and error handling.
