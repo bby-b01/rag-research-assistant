@@ -1,0 +1,89 @@
+[
+    {
+        "id": "Q001",
+        "question": "What controls average output voltage?",
+        "expected_answer": "PWM duty cycle.",
+        "relevant_chunk_ids": [
+            "DOC-003-TEXT-C001"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q002",
+        "question": "Which parameter determines the mean output voltage?",
+        "expected_answer": "PWM duty cycle.",
+        "relevant_chunk_ids": [
+            "DOC-003-TEXT-C001"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q003",
+        "question": "What two configurations are available for Arduino GPIO pins?",
+        "expected_answer": "Digital inputs or outputs.",
+        "relevant_chunk_ids": [
+            "DOC-001-TEXT-C001",
+            "DOC-001-TEXT-C002"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q004",
+        "question": "What do FPGA logic elements implement?",
+        "expected_answer": "Configurable digital circuits.",
+        "relevant_chunk_ids": [
+            "DOC-002-TEXT-C001"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q005",
+        "question": "How do microcontrollers execute instructions?",
+        "expected_answer": "Sequentially.",
+        "relevant_chunk_ids": [
+            "DOC-004-P001-C001"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q006",
+        "question": "Why are FPGAs useful for parallel computation?",
+        "expected_answer": "They contain configurable logic elements that can execute hardware operations in parallel.",
+        "relevant_chunk_ids": [
+            "DOC-004-P002-C001",
+            "DOC-004-P002-C002",
+            "DOC-004-P002-C003"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q007",
+        "question": "How do thermistors respond to temperature?",
+        "expected_answer": "Their resistance changes.",
+        "relevant_chunk_ids": [
+            "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001"
+        ],
+        "answerable": true
+    },
+    {
+        "id": "Q008",
+        "question": "What is the exact clock frequency of the FPGA?",
+        "expected_answer": null,
+        "relevant_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "Q009",
+        "question": "What is the resistance of the thermistor at 25 degrees Celsius?",
+        "expected_answer": null,
+        "relevant_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "Q010",
+        "question": "What is the boiling point of water at sea level?",
+        "expected_answer": null,
+        "relevant_chunk_ids": [],
+        "answerable": false
+    }
+]

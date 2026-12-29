@@ -1,0 +1,281 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "dimensions": 384,
+  "indexed_chunks": 10,
+  "index_sha256": "649974ea4b94419d8f636024553f74ce04378f85d488e85695488ac6bb13ee8c",
+  "dataset_sha256": "87f31aaeb5f23e405c7387369657d3c9ed8d476cc47ac91bd0adf93455375e27",
+  "total_questions": 10,
+  "answerable_questions": 7,
+  "mean_retrieval_ms": 5.149441829416901,
+  "summary": {
+    "1": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "mrr": 1.0
+    },
+    "3": {
+      "precision": 0.38095238095238093,
+      "recall": 0.8809523809523809,
+      "mrr": 1.0
+    },
+    "5": {
+      "precision": 0.2571428571428572,
+      "recall": 0.9285714285714286,
+      "mrr": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "Q001",
+      "question": "What controls average output voltage?",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-003-TEXT-C001",
+        "DOC-001-TEXT-C002",
+        "DOC-001-TEXT-C001",
+        "DOC-004-P001-C002",
+        "DOC-004-P002-C002"
+      ],
+      "retrieval_ms": 9.61237505543977,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      }
+    },
+    {
+      "id": "Q002",
+      "question": "Which parameter determines the mean output voltage?",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-003-TEXT-C001",
+        "DOC-001-TEXT-C002",
+        "DOC-001-TEXT-C001",
+        "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+        "DOC-004-P001-C002"
+      ],
+      "retrieval_ms": 4.145291051827371,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      }
+    },
+    {
+      "id": "Q003",
+      "question": "What two configurations are available for Arduino GPIO pins?",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-001-TEXT-C001",
+        "DOC-004-P001-C002",
+        "DOC-004-P002-C002",
+        "DOC-002-TEXT-C001",
+        "DOC-004-P002-C001"
+      ],
+      "retrieval_ms": 5.2770000183954835,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0
+        }
+      }
+    },
+    {
+      "id": "Q004",
+      "question": "What do FPGA logic elements implement?",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-002-TEXT-C001",
+        "DOC-004-P002-C002",
+        "DOC-004-P002-C001",
+        "DOC-004-P002-C003",
+        "DOC-001-TEXT-C002"
+      ],
+      "retrieval_ms": 4.451417014934123,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      }
+    },
+    {
+      "id": "Q005",
+      "question": "How do microcontrollers execute instructions?",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-004-P001-C001",
+        "DOC-004-P002-C002",
+        "DOC-001-TEXT-C002",
+        "DOC-004-P002-C003",
+        "DOC-004-P001-C002"
+      ],
+      "retrieval_ms": 4.433750058524311,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      }
+    },
+    {
+      "id": "Q006",
+      "question": "Why are FPGAs useful for parallel computation?",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-004-P002-C003",
+        "DOC-002-TEXT-C001",
+        "DOC-004-P002-C001",
+        "DOC-004-P002-C002",
+        "DOC-004-P001-C001"
+      ],
+      "retrieval_ms": 4.15074999909848,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "reciprocal_rank": 1.0
+        },
+        "3": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "reciprocal_rank": 1.0
+        },
+        "5": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      }
+    },
+    {
+      "id": "Q007",
+      "question": "How do thermistors respond to temperature?",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+        "DOC-003-TEXT-C001",
+        "DOC-004-P001-C002",
+        "DOC-001-TEXT-C002",
+        "DOC-004-P001-C001"
+      ],
+      "retrieval_ms": 4.119583987630904,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0
+        }
+      }
+    },
+    {
+      "id": "Q008",
+      "question": "What is the exact clock frequency of the FPGA?",
+      "answerable": false,
+      "retrieved_chunk_ids": [
+        "DOC-002-TEXT-C001",
+        "DOC-004-P002-C001",
+        "DOC-004-P002-C003",
+        "DOC-001-TEXT-C001",
+        "DOC-004-P002-C002"
+      ],
+      "retrieval_ms": 4.823500057682395,
+      "metrics": {}
+    },
+    {
+      "id": "Q009",
+      "question": "What is the resistance of the thermistor at 25 degrees Celsius?",
+      "answerable": false,
+      "retrieved_chunk_ids": [
+        "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+        "DOC-003-TEXT-C001",
+        "DOC-004-P001-C002",
+        "DOC-004-P002-C003",
+        "DOC-001-TEXT-C001"
+      ],
+      "retrieval_ms": 5.683667026460171,
+      "metrics": {}
+    },
+    {
+      "id": "Q010",
+      "question": "What is the boiling point of water at sea level?",
+      "answerable": false,
+      "retrieved_chunk_ids": [
+        "DOC-003-TEXT-C001",
+        "DOC-001-TEXT-C002",
+        "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+        "DOC-001-TEXT-C001",
+        "DOC-004-P001-C002"
+      ],
+      "retrieval_ms": 4.7970840241760015,
+      "metrics": {}
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "generation_model": "qwen3:1.7b",
+  "top_k": 3,
+  "indexed_chunks": 10,
+  "index_sha256": "649974ea4b94419d8f636024553f74ce04378f85d488e85695488ac6bb13ee8c",
+  "dataset_sha256": "87f31aaeb5f23e405c7387369657d3c9ed8d476cc47ac91bd0adf93455375e27",
+  "summary": {
+    "total_questions": 10,
+    "completed_questions": 10,
+    "failed_questions": 0,
+    "abstention_decision_accuracy": 0.9,
+    "mean_gold_citation_coverage": 0.8809523809523809,
+    "mean_retrieval_ms": 34.9406041088514,
+    "mean_generation_ms": 3316.55117518967,
+    "mean_total_ms": 3351.4917792985216
+  },
+  "cases": [
+    {
+      "id": "Q001",
+      "question": "What controls average output voltage?",
+      "expected_answer": "PWM duty cycle.",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-003-TEXT-C001",
+        "DOC-001-TEXT-C002",
+        "DOC-001-TEXT-C001"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-003-TEXT-C001",
+          "title": "PWM Signals",
+          "source": "fixtures/PWM Signals.txt",
+          "page": null,
+          "text": "PWM duty cycle controls average output voltage."
+        },
+        {
+          "chunk_id": "DOC-001-TEXT-C002",
+          "title": "Arduino GPIO",
+          "source": "fixtures/Arduino GPIO.txt",
+          "page": null,
+          "text": "as digital inputs or outputs."
+        },
+        {
+          "chunk_id": "DOC-001-TEXT-C001",
+          "title": "Arduino GPIO",
+          "source": "fixtures/Arduino GPIO.txt",
+          "page": null,
+          "text": "Arduino GPIO pins can be configured as digital"
+        }
+      ],
+      "retrieval_ms": 9.399999980814755,
+      "response": {
+        "answer": "The average output voltage is controlled by the PWM duty cycle.",
+        "citations": [
+          "DOC-003-TEXT-C001"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": 1.0,
+      "generation_ms": 3803.5336659522727,
+      "total_ms": 3812.9336659330875
+    },
+    {
+      "id": "Q002",
+      "question": "Which parameter determines the mean output voltage?",
+      "expected_answer": "PWM duty cycle.",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-003-TEXT-C001",
+        "DOC-001-TEXT-C002",
+        "DOC-001-TEXT-C001"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-003-TEXT-C001",
+          "title": "PWM Signals",
+          "source": "fixtures/PWM Signals.txt",
+          "page": null,
+          "text": "PWM duty cycle controls average output voltage."
+        },
+        {
+          "chunk_id": "DOC-001-TEXT-C002",
+          "title": "Arduino GPIO",
+          "source": "fixtures/Arduino GPIO.txt",
+          "page": null,
+          "text": "as digital inputs or outputs."
+        },
+        {
+          "chunk_id": "DOC-001-TEXT-C001",
+          "title": "Arduino GPIO",
+          "source": "fixtures/Arduino GPIO.txt",
+          "page": null,
+          "text": "Arduino GPIO pins can be configured as digital"
+        }
+      ],
+      "retrieval_ms": 50.84162508137524,
+      "response": {
+        "answer": "The mean output voltage is determined by the PWM duty cycle.",
+        "citations": [
+          "DOC-003-TEXT-C001"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": 1.0,
+      "generation_ms": 2431.121916975826,
+      "total_ms": 2481.9635420572013
+    },
+    {
+      "id": "Q003",
+      "question": "What two configurations are available for Arduino GPIO pins?",
+      "expected_answer": "Digital inputs or outputs.",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-001-TEXT-C001",
+        "DOC-004-P001-C002",
+        "DOC-004-P002-C002"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-001-TEXT-C001",
+          "title": "Arduino GPIO",
+          "source": "fixtures/Arduino GPIO.txt",
+          "page": null,
+          "text": "Arduino GPIO pins can be configured as digital"
+        },
+        {
+          "chunk_id": "DOC-004-P001-C002",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 1,
+          "text": "can interact with external devices through GPIO pins."
+        },
+        {
+          "chunk_id": "DOC-004-P002-C002",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "configurable logic elements that can execute hardware operations"
+        }
+      ],
+      "retrieval_ms": 20.01650002785027,
+      "response": {
+        "answer": "The two configurations available for Arduino GPIO pins are digital and analog.",
+        "citations": [
+          "DOC-001-TEXT-C001",
+          "DOC-004-P002-C002"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": 0.5,
+      "generation_ms": 3024.261667043902,
+      "total_ms": 3044.2781670717523
+    },
+    {
+      "id": "Q004",
+      "question": "What do FPGA logic elements implement?",
+      "expected_answer": "Configurable digital circuits.",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-002-TEXT-C001",
+        "DOC-004-P002-C002",
+        "DOC-004-P002-C001"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-002-TEXT-C001",
+          "title": "FPGA Architecture",
+          "source": "fixtures/FPGA Architecture.txt",
+          "page": null,
+          "text": "FPGA logic elements implement configurable digital circuits."
+        },
+        {
+          "chunk_id": "DOC-004-P002-C002",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "configurable logic elements that can execute hardware operations"
+        },
+        {
+          "chunk_id": "DOC-004-P002-C001",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "Field Programmable Gate Arrays FPGAs contain configurable logic"
+        }
+      ],
+      "retrieval_ms": 54.96137507725507,
+      "response": {
+        "answer": "FPGA logic elements implement configurable digital circuits and customizable hardware operations.",
+        "citations": [
+          "DOC-002-TEXT-C001",
+          "DOC-004-P002-C002"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": 1.0,
+      "generation_ms": 3316.7912919307128,
+      "total_ms": 3371.752667007968
+    },
+    {
+      "id": "Q005",
+      "question": "How do microcontrollers execute instructions?",
+      "expected_answer": "Sequentially.",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-004-P001-C001",
+        "DOC-004-P002-C002",
+        "DOC-001-TEXT-C002"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-004-P001-C001",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 1,
+          "text": "Microcontrollers Microcontrollers execute instructions sequentially and can interact"
+        },
+        {
+          "chunk_id": "DOC-004-P002-C002",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "configurable logic elements that can execute hardware operations"
+        },
+        {
+          "chunk_id": "DOC-001-TEXT-C002",
+          "title": "Arduino GPIO",
+          "source": "fixtures/Arduino GPIO.txt",
+          "page": null,
+          "text": "as digital inputs or outputs."
+        }
+      ],
+      "retrieval_ms": 50.641082925722,
+      "response": {
+        "answer": "Microcontrollers execute instructions sequentially, using configurable logic elements that can perform hardware operations. They process instructions in a programmed sequence, typically following a predefined program stored in memory.",
+        "citations": [
+          "DOC-004-P001-C001",
+          "DOC-004-P002-C002",
+          "DOC-001-TEXT-C002"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": 1.0,
+      "generation_ms": 3791.6799589293078,
+      "total_ms": 3842.3210418550298
+    },
+    {
+      "id": "Q006",
+      "question": "Why are FPGAs useful for parallel computation?",
+      "expected_answer": "They contain configurable logic elements that can execute hardware operations in parallel.",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-004-P002-C003",
+        "DOC-002-TEXT-C001",
+        "DOC-004-P002-C001"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-004-P002-C003",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "hardware operations in parallel."
+        },
+        {
+          "chunk_id": "DOC-002-TEXT-C001",
+          "title": "FPGA Architecture",
+          "source": "fixtures/FPGA Architecture.txt",
+          "page": null,
+          "text": "FPGA logic elements implement configurable digital circuits."
+        },
+        {
+          "chunk_id": "DOC-004-P002-C001",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "Field Programmable Gate Arrays FPGAs contain configurable logic"
+        }
+      ],
+      "retrieval_ms": 48.84770791977644,
+      "response": {
+        "answer": "FPGAs are useful for parallel computation because they contain configurable logic elements that can be programmed to implement various digital circuits. This allows for flexible and efficient implementation of complex tasks in parallel, making them suitable for applications requiring high-speed processing and adaptability.",
+        "citations": [
+          "DOC-004-P002-C003",
+          "DOC-004-P002-C001",
+          "DOC-002-TEXT-C001"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": 0.6666666666666666,
+      "generation_ms": 4520.013417000882,
+      "total_ms": 4568.861124920659
+    },
+    {
+      "id": "Q007",
+      "question": "How do thermistors respond to temperature?",
+      "expected_answer": "Their resistance changes.",
+      "answerable": true,
+      "retrieved_chunk_ids": [
+        "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+        "DOC-003-TEXT-C001",
+        "DOC-004-P001-C002"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+          "title": "Sensors",
+          "source": "uploads/DOC-eda9e230e26248488f5afcab08126f14/Sensors.txt",
+          "page": null,
+          "text": "Thermistors change resistance in response to temperature."
+        },
+        {
+          "chunk_id": "DOC-003-TEXT-C001",
+          "title": "PWM Signals",
+          "source": "fixtures/PWM Signals.txt",
+          "page": null,
+          "text": "PWM duty cycle controls average output voltage."
+        },
+        {
+          "chunk_id": "DOC-004-P001-C002",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 1,
+          "text": "can interact with external devices through GPIO pins."
+        }
+      ],
+      "retrieval_ms": 54.67062501702458,
+      "response": {
+        "answer": "Thermistors respond to temperature by changing their resistance. Specifically, their resistance decreases as temperature increases, and this behavior is described in the provided evidence.",
+        "citations": [
+          "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": 1.0,
+      "generation_ms": 3885.2487090043724,
+      "total_ms": 3939.919334021397
+    },
+    {
+      "id": "Q008",
+      "question": "What is the exact clock frequency of the FPGA?",
+      "expected_answer": null,
+      "answerable": false,
+      "retrieved_chunk_ids": [
+        "DOC-002-TEXT-C001",
+        "DOC-004-P002-C001",
+        "DOC-004-P002-C003"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-002-TEXT-C001",
+          "title": "FPGA Architecture",
+          "source": "fixtures/FPGA Architecture.txt",
+          "page": null,
+          "text": "FPGA logic elements implement configurable digital circuits."
+        },
+        {
+          "chunk_id": "DOC-004-P002-C001",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "Field Programmable Gate Arrays FPGAs contain configurable logic"
+        },
+        {
+          "chunk_id": "DOC-004-P002-C003",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 2,
+          "text": "hardware operations in parallel."
+        }
+      ],
+      "retrieval_ms": 21.59604209009558,
+      "response": {
+        "answer": "The retrieved documents contain insufficient evidence to answer this question.",
+        "citations": [],
+        "insufficient_evidence": true
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": null,
+      "generation_ms": 2262.066625058651,
+      "total_ms": 2283.6626671487466
+    },
+    {
+      "id": "Q009",
+      "question": "What is the resistance of the thermistor at 25 degrees Celsius?",
+      "expected_answer": null,
+      "answerable": false,
+      "retrieved_chunk_ids": [
+        "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+        "DOC-003-TEXT-C001",
+        "DOC-004-P001-C002"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+          "title": "Sensors",
+          "source": "uploads/DOC-eda9e230e26248488f5afcab08126f14/Sensors.txt",
+          "page": null,
+          "text": "Thermistors change resistance in response to temperature."
+        },
+        {
+          "chunk_id": "DOC-003-TEXT-C001",
+          "title": "PWM Signals",
+          "source": "fixtures/PWM Signals.txt",
+          "page": null,
+          "text": "PWM duty cycle controls average output voltage."
+        },
+        {
+          "chunk_id": "DOC-004-P001-C002",
+          "title": "Embedded Systems",
+          "source": "fixtures/Embedded Systems.pdf",
+          "page": 1,
+          "text": "can interact with external devices through GPIO pins."
+        }
+      ],
+      "retrieval_ms": 18.848291016183794,
+      "response": {
+        "answer": "The retrieved documents contain insufficient evidence to answer this question.",
+        "citations": [],
+        "insufficient_evidence": true
+      },
+      "error": null,
+      "abstention_correct": true,
+      "gold_citation_coverage": null,
+      "generation_ms": 2462.0245000114664,
+      "total_ms": 2480.8727910276502
+    },
+    {
+      "id": "Q010",
+      "question": "What is the boiling point of water at sea level?",
+      "expected_answer": null,
+      "answerable": false,
+      "retrieved_chunk_ids": [
+        "DOC-003-TEXT-C001",
+        "DOC-001-TEXT-C002",
+        "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "DOC-003-TEXT-C001",
+          "title": "PWM Signals",
+          "source": "fixtures/PWM Signals.txt",
+          "page": null,
+          "text": "PWM duty cycle controls average output voltage."
+        },
+        {
+          "chunk_id": "DOC-001-TEXT-C002",
+          "title": "Arduino GPIO",
+          "source": "fixtures/Arduino GPIO.txt",
+          "page": null,
+          "text": "as digital inputs or outputs."
+        },
+        {
+          "chunk_id": "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001",
+          "title": "Sensors",
+          "source": "uploads/DOC-eda9e230e26248488f5afcab08126f14/Sensors.txt",
+          "page": null,
+          "text": "Thermistors change resistance in response to temperature."
+        }
+      ],
+      "retrieval_ms": 19.5827919524163,
+      "response": {
+        "answer": "The boiling point of water at sea level is 100\u00b0C (212\u00b0F). This is a well-established scientific fact based on standard atmospheric conditions.",
+        "citations": [
+          "DOC-eda9e230e26248488f5afcab08126f14-TEXT-C001"
+        ],
+        "insufficient_evidence": false
+      },
+      "error": null,
+      "abstention_correct": false,
+      "gold_citation_coverage": null,
+      "generation_ms": 3668.7699999893084,
+      "total_ms": 3688.3527919417247
+    }
+  ]
+}
