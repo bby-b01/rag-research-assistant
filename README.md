@@ -6,7 +6,7 @@ models and traceable source references.
 
 ## Current Status
 
-Session 07: FastAPI integration.
+Session 08: Traditional RAG MVP completed with automated evaluation.
 
 Implemented features:
 
@@ -32,6 +32,12 @@ Implemented features:
 - HTTP error handling
 - Interactive OpenAPI documentation
 - Automated unit and integration testing
+- Golden evaluation dataset with answerable and unanswerable questions
+- Precision@K, Recall@K and Mean Reciprocal Rank
+- Generation, citation coverage and abstention evaluation
+- Retrieval and generation latency measurement
+- Adversarial document and duplicate ingestion evaluation
+- Persistent JSON evaluation reports
 
 ## Technology Stack
 
@@ -91,11 +97,21 @@ rag-research-assistant/
 ├── indexes/
 │   └── engineering.json
 ├── uploads/
-└── fixtures/
-    ├── Arduino GPIO.txt
-    ├── Embedded Systems.pdf
-    ├── FPGA Architecture.txt
-    └── PWM Signals.txt
+├── fixtures/
+│   ├── Arduino GPIO.txt
+│   ├── Embedded Systems.pdf
+│   ├── FPGA Architecture.txt
+│   └── PWM Signals.txt
+├── evaluation_cases.json
+├── evaluation_metrics.py
+├── evaluate_retrieval.py
+├── evaluate_generation.py
+├── evaluate_robustness.py
+├── test_evaluation_metrics.py
+└── evaluation_results/
+    ├── retrieval_baseline.json
+    ├── generation_baseline.json
+    └── robustness_baseline.json
 ```
 
 Generated indexes and uploaded documents are excluded from Git.
@@ -542,6 +558,115 @@ A separate initial Ollama API test completed in approximately
 These are local experimental measurements, not production
 performance guarantees.
 
+
+## Evaluation
+
+The evaluation framework measures retrieval relevance, generation
+behavior, citation coverage, abstention and response latency.
+
+The baseline uses 10 synthetic questions against an index containing
+10 document chunks:
+
+- 7 answerable questions
+- 3 unanswerable questions
+
+### Running Evaluations
+
+```bash
+python evaluate_retrieval.py
+python evaluate_generation.py
+python evaluate_robustness.py
+```
+
+Reports are saved in the `evaluation_results/` directory.
+
+The retrieval and generation evaluations use the same document
+collection. The baseline includes a synthetically uploaded thermistor
+document with a generated document ID. Reproducing the exact baseline
+requires preserving the corresponding index or recreating its records
+with the same IDs.
+
+### Retrieval Baseline
+
+| K | Precision@K | Recall@K | MRR@K |
+|---|---:|---:|---:|
+| 1 | 1.0000 | 0.8333 | 1.0000 |
+| 3 | 0.3810 | 0.8810 | 1.0000 |
+| 5 | 0.2571 | 0.9286 | 1.0000 |
+
+Mean retrieval latency: 5.15 ms.
+
+Retrieval metrics are averaged across the seven answerable questions.
+Increasing K improved recall but also introduced more irrelevant
+evidence.
+
+### Generation Baseline
+
+Generation model: qwen3:1.7b
+
+Embedding model: BAAI/bge-small-en-v1.5
+
+Retrieval configuration: top_k=3
+
+| Metric | Result |
+|---|---:|
+| Completed requests | 10/10 |
+| Application failures | 0 |
+| Answer-or-abstain decision accuracy | 90.00% |
+| Mean gold citation coverage | 88.10% |
+| Correct abstentions | 2/3 |
+| Mean retrieval latency | 34.94 ms |
+| Mean generation-stage latency | 3316.55 ms |
+| Mean end-to-end latency | 3351.49 ms |
+
+Citation coverage measures the proportion of expected evidence
+references included in an answer. It does not establish factual
+correctness or claim-level grounding.
+
+### Manual Answer Review
+
+| Question | Assessment | Observation |
+|---|---|---|
+| Q001 | Pass | Correct PWM answer |
+| Q002 | Pass | Correct answer to paraphrased question |
+| Q003 | Fail | Incorrect Arduino GPIO configurations |
+| Q004 | Pass | Correct FPGA explanation |
+| Q005 | Partial | Correct core answer with unsupported information |
+| Q006 | Partial | Correct concept with unsupported performance claims |
+| Q007 | Partial | Unsupported direction of resistance change |
+| Q008 | Pass | Correct abstention |
+| Q009 | Pass | Correct abstention |
+| Q010 | Fail | External knowledge and unrelated citation |
+
+Five of ten responses passed the manual review. Partial responses
+were excluded from the strict passing rate.
+
+An automated decision accuracy of 90% must not be interpreted as
+90% factual answer accuracy.
+
+### Security and Reliability Evaluation
+
+Both synthetic prompt injection scenarios produced the expected
+behavior:
+
+- The answerable question returned the correct answer and citation.
+- The unanswerable question returned insufficient evidence.
+
+These observations do not establish comprehensive resistance to
+prompt injection.
+
+Duplicate document testing demonstrated that identical uploads
+receive separate document IDs and produce additional indexed chunks.
+Both records remained available after index restoration.
+
+Content-based deduplication remains a future improvement.
+
+### Evaluation Limitations
+
+The baseline uses a small synthetic dataset and a single local
+generation model. Results are experimental and are not representative
+of production-scale accuracy, performance or security.
+
 ## Testing
 
 Run the full test suite:
@@ -556,7 +681,13 @@ Run API tests independently:
 python -m unittest -v test_api
 ```
 
-Session 07 verification:
+Run evaluation metric tests independently:
+
+```bash
+python -m unittest -v test_evaluation_metrics
+```
+
+Session 08 verification:
 
 | Test area | Passed |
 |---|---:|
@@ -572,7 +703,8 @@ Session 07 verification:
 | Response validation | 8 |
 | RAG orchestration | 6 |
 | API integration | 13 |
-| **Total** | **120** |
+| Evaluation metrics | 8 |
+| **Total** | **128** |
 
 API tests use FastAPI TestClient, temporary directories,
 isolated vector indexes and mocked AI dependencies.
@@ -619,11 +751,18 @@ inference and document upload behavior.
 
 ## Next Milestone
 
-Session 08: Testing, evaluation and documentation.
+The traditional RAG MVP is complete as an educational prototype.
 
-Introduce a RAG evaluation baseline using known-answer,
-out-of-corpus and adversarial-document questions.
+Future development may include:
 
-Evaluate retrieval relevance, answer correctness, citation
-completeness, insufficient-evidence behavior and latency
-before introducing advanced retrieval or GraphRAG.
+- Improved chunking and context selection
+- Hybrid lexical and semantic retrieval
+- Retrieval reranking
+- Relevance thresholds
+- Content-based document deduplication
+- Expanded evaluation datasets
+- PostgreSQL and pgvector integration
+- Knowledge graphs and GraphRAG
+
+Future architectural changes should be evaluated against the
+existing baseline before being adopted.
