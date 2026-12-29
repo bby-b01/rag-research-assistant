@@ -5,7 +5,7 @@ def precision_at_k(
 ) -> float:
     if k <= 0:
         raise ValueError("K value cannot be less than or equal to zero")
-    
+
     top_k_ids = retrieved_ids[:k]
 
     retrieved_set = set(top_k_ids)
@@ -46,5 +46,3 @@ def reciprocal_rank_at_k(
             return 1 / rank
 
     return 0.0
-
-    
